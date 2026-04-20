@@ -82,3 +82,46 @@ def plot_scatter(ax, timestamps, sensor_a, sensor_b):
     ax.set_title('Sensor Temperatures vs Time')
     ax.legend()
     ax.grid(True, linestyle='--', alpha=0.5)
+
+
+# Create a function plot_histogram(ax, sensor_a, sensor_b) that takes an existing
+# Axes object and plots histograms of the temperature distributions for both sensors.
+# Use 30 bins for each sensor. Overlay the histograms with transparency and different colors.
+# Add vertical lines showing the mean for each sensor. Add axis labels with units,
+# a title, and a legend. Modify the Axes in place and return None.
+# Use NumPy-style docstring with Parameters and Returns sections.
+
+def plot_histogram(ax, sensor_a, sensor_b):
+    """Plot temperature distributions as overlaid histograms.
+
+    Creates overlaid histograms on the provided Axes object showing the
+    temperature distributions for both sensors. Vertical lines indicate the
+    mean temperature for each sensor.
+
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        The Axes object to plot on. Modified in place.
+    sensor_a : ndarray
+        Temperature readings from Sensor A in degrees Celsius, shape (n,).
+    sensor_b : ndarray
+        Temperature readings from Sensor B in degrees Celsius, shape (n,).
+
+    Returns
+    -------
+    None
+        Modifies the Axes object in place.
+    """
+    ax.hist(sensor_a, bins=30, alpha=0.5, color='tab:blue', label='Sensor A',
+            edgecolor='black')
+    ax.hist(sensor_b, bins=30, alpha=0.5, color='tab:orange', label='Sensor B',
+            edgecolor='black')
+    ax.axvline(sensor_a.mean(), color='tab:blue', linestyle='--', linewidth=2,
+               label='Sensor A mean')
+    ax.axvline(sensor_b.mean(), color='tab:orange', linestyle='--', linewidth=2,
+               label='Sensor B mean')
+    ax.set_xlabel('Temperature (°C)')
+    ax.set_ylabel('Frequency')
+    ax.set_title('Sensor Temperature Distributions')
+    ax.legend()
+    ax.grid(True, linestyle='--', alpha=0.5)
