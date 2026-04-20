@@ -152,3 +152,53 @@ def save_box_plot(temperature_data):
     plt.tight_layout()
     plt.savefig('box_plot.png')
     plt.close()
+
+
+def main():
+    """Generate synthetic sensor data and create publication-quality plots.
+
+    Generates temperature data for two sensors, creates a 1x3 subplot figure
+    with scatter, histogram, and box plot visualizations, and saves the
+    combined figure as 'sensor_analysis.png' at 150 DPI.
+
+    Returns
+    -------
+    None
+    """
+    import matplotlib.pyplot as plt
+    
+    # Generate sensor data
+    seed = 9896
+    sensor_a, sensor_b, timestamps = generate_data(seed)
+    
+    # Create 1x3 subplot figure
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    
+    # Create plots
+    plot_scatter(axes[0], timestamps, sensor_a, sensor_b)
+    plot_histogram(axes[1], sensor_a, sensor_b)
+    
+    # Box plot on third subplot
+    box_data = [sensor_a, sensor_b]
+    axes[2].boxplot(box_data, labels=['Sensor A', 'Sensor B'], patch_artist=True,
+                    boxprops=dict(facecolor='lightgray', edgecolor='black'),
+                    medianprops=dict(color='black'),
+                    whiskerprops=dict(color='black'),
+                    capprops=dict(color='black'))
+    overall_mean = np.concatenate(box_data).mean()
+    axes[2].axhline(overall_mean, color='red', linestyle='--', linewidth=2,
+                    label='Overall mean')
+    axes[2].set_ylabel('Temperature (°C)')
+    axes[2].set_title('Sensor A vs Sensor B Temperature Box Plot')
+    axes[2].legend()
+    axes[2].grid(True, linestyle='--', alpha=0.4)
+    
+    # Adjust layout and save
+    fig.tight_layout()
+    fig.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    import numpy as np
+    main()
