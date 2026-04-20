@@ -125,3 +125,30 @@ def plot_histogram(ax, sensor_a, sensor_b):
     ax.set_title('Sensor Temperature Distributions')
     ax.legend()
     ax.grid(True, linestyle='--', alpha=0.5)
+
+
+def save_box_plot(temperature_data):
+    """Generate and save a box plot of temperature data to a PNG file.
+
+    Creates a box plot visualization of the provided temperature data,
+    saves it as 'box_plot.png', and closes the plot to free memory.
+
+    Parameters
+    ----------
+    temperature_data : list or ndarray
+        Temperature data to plot. Can be a single array or a list of arrays
+        for comparing multiple datasets.
+
+    Returns
+    -------
+    None
+        Saves plot to 'box_plot.png' and closes the figure.
+    """
+    import matplotlib.pyplot as plt
+    
+    plt.figure(figsize=(8, 6))
+    plt.boxplot(temperature_data)
+    plt.ylabel('Temperature (°C)')
+    plt.tight_layout()
+    plt.savefig('box_plot.png')
+    plt.close()
