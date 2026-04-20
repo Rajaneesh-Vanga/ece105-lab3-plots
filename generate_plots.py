@@ -157,9 +157,9 @@ def save_box_plot(temperature_data):
 def main():
     """Generate synthetic sensor data and create publication-quality plots.
 
-    Generates temperature data for two sensors, creates a 1x3 subplot figure
-    with scatter, histogram, and box plot visualizations, and saves the
-    combined figure as 'sensor_analysis.png' at 150 DPI.
+    Generates temperature data for two sensors, creates a 2x2 subplot figure
+    with scatter, histogram, and box plot visualizations, plus summary statistics
+    in the fourth cell, and saves the combined figure as 'sensor_analysis.png' at 150 DPI.
 
     Returns
     -------
@@ -171,27 +171,52 @@ def main():
     seed = 9896
     sensor_a, sensor_b, timestamps = generate_data(seed)
     
-    # Create 1x3 subplot figure
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    # Create 2x2 subplot figure
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     
     # Create plots
-    plot_scatter(axes[0], timestamps, sensor_a, sensor_b)
-    plot_histogram(axes[1], sensor_a, sensor_b)
+    plot_scatter(axes[0, 0], timestamps, sensor_a, sensor_b)
+    plot_histogram(axes[0, 1], sensor_a, sensor_b)
     
-    # Box plot on third subplot
+    # Box plot on second row, first column
     box_data = [sensor_a, sensor_b]
-    axes[2].boxplot(box_data, labels=['Sensor A', 'Sensor B'], patch_artist=True,
+    axes[1, 0].boxplot(box_data, tick_labels=['Sensor A', 'Sensor B'], patch_artist=True,
                     boxprops=dict(facecolor='lightgray', edgecolor='black'),
                     medianprops=dict(color='black'),
                     whiskerprops=dict(color='black'),
                     capprops=dict(color='black'))
     overall_mean = np.concatenate(box_data).mean()
-    axes[2].axhline(overall_mean, color='red', linestyle='--', linewidth=2,
+    axes[1, 0].axhline(overall_mean, color='red', linestyle='--', linewidth=2,
                     label='Overall mean')
-    axes[2].set_ylabel('Temperature (°C)')
-    axes[2].set_title('Sensor A vs Sensor B Temperature Box Plot')
-    axes[2].legend()
-    axes[2].grid(True, linestyle='--', alpha=0.4)
+    axes[1, 0].set_ylabel('Temperature (°C)')
+    axes[1, 0].set_title('Sensor A vs Sensor B Temperature Box Plot')
+    axes[1, 0].legend()
+    axes[1, 0].grid(True, linestyle='--', alpha=0.4)
+    
+    # Summary statistics in fourth cell
+    stats_ax = axes[1, 1]
+    stats_ax.axis('off')
+    
+    stats_text = f"""Summary Statistics
+
+Sensor A:
+  Mean: {sensor_a.mean():.2f}°C
+  Std Dev: {sensor_a.std():.2f}°C
+  Min: {sensor_a.min():.2f}°C
+  Max: {sensor_a.max():.2f}°C
+
+Sensor B:
+  Mean: {sensor_b.mean():.2f}°C
+  Std Dev: {sensor_b.std():.2f}°C
+  Min: {sensor_b.min():.2f}°C
+  Max: {sensor_b.max():.2f}°C
+
+Timestamps:
+  Duration: {timestamps[-1] - timestamps[0]:.2f}s
+  Samples: {len(timestamps)}"""
+    
+    stats_ax.text(0.1, 0.5, stats_text, fontsize=10, verticalalignment='center',
+                  fontfamily='monospace', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
     
     # Adjust layout and save
     fig.tight_layout()
@@ -202,3 +227,4 @@ def main():
 if __name__ == '__main__':
     import numpy as np
     main()
+
